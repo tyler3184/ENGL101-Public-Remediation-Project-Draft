@@ -1,0 +1,225 @@
+Save this as **`index.html`**, then double-click it to open in a browser. Your teacher can also open the file if you submit it as an attachment.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analog Around UMD</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 20px;
+      color: #222;
+      background: white;
+    }
+
+    header {
+      border-bottom: 3px solid #b32632;
+      padding-bottom: 15px;
+    }
+
+    h1 {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    h3 {
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    a {
+      color: #214e9b;
+    }
+
+    nav a {
+      display: inline-block;
+      margin-right: 18px;
+    }
+
+    .place {
+      border: 1px solid #ccc;
+      padding: 0 15px 15px;
+      margin: 15px 0;
+    }
+
+    .note {
+      color: #555;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 35px;
+      border-top: 1px solid #ccc;
+      padding: 15px 0;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #b32632;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Analog Around UMD</h1>
+    <p>A guide to physical media near College Park</p>
+    <p class="note">
+      ENGL 101 public remediation project — first draft
+    </p>
+
+    <nav aria-label="Page sections">
+      <a href="#about">About</a>
+      <a href="#places">Places to start</a>
+      <a href="#involved">Get involved</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>Why physical media?</h2>
+
+      <p>
+        Streaming and phone cameras are convenient, but I think
+        records, CDs, and older cameras still have a place.
+        Owning an album or using a separate camera can make the
+        experience feel different. We can keep these options
+        around while still using newer technology.
+      </p>
+
+      <p>
+        This website will help UMD students find places to
+        explore music and photography without needing to buy
+        a lot of equipment.
+      </p>
+    </section>
+
+    <section id="places">
+      <h2>A few places to start</h2>
+
+      <div class="place">
+        <h3>UMD Libraries — on campus</h3>
+        <p>
+          Ask about borrowing a camera before buying one.
+          Check the loan rules and current equipment with
+          the library. The cameras are not necessarily
+          older models.
+        </p>
+        <a href="https://www.lib.umd.edu/find/borrow/equipment">
+          Equipment borrowing information
+        </a>
+      </div>
+
+      <div class="place">
+        <h3>Sonidos! Music &amp; More — Beltsville</h3>
+        <p>
+          A nearby shop with vinyl and CDs, attached to
+          Atomic Music.
+        </p>
+        <a href="https://www.sonidosmusicshop.com/">
+          Visit the shop's website
+        </a>
+      </div>
+
+      <div class="place">
+        <h3>Photoworks — Glen Echo Park</h3>
+        <p>
+          A farther-away option for photography classes
+          and darkroom work. Check experience requirements,
+          fees, and current access before going.
+        </p>
+        <a href="https://www.glenechophotoworks.org/labs">
+          Darkroom information
+        </a>
+      </div>
+
+      <p class="note">
+        Links checked December 2, 2026.
+        Check each website for current details.
+      </p>
+    </section>
+
+    <section id="involved">
+      <h2>How to get involved</h2>
+
+      <ul>
+        <li>
+          Listen to an album with a friend who already
+          has a player.
+        </li>
+        <li>
+          Ask about a camera loan and try taking photos
+          around campus.
+        </li>
+        <li>
+          Plan a small CD swap or listening night
+          with friends.
+        </li>
+      </ul>
+
+      <p>These are ideas to try, not scheduled campus events.</p>
+    </section>
+
+    <section>
+      <h2>Research so far</h2>
+
+      <p>
+        My paper looks at ownership, creativity, and why
+        people enjoy using older media. Here are two
+        of the sources behind it:
+      </p>
+
+      <ul>
+        <li>
+          <a href="https://meiea.org/Journal/Vol20/Rashidi">
+            Waleed Rashidi: Young Adults’ Compact Disc
+            Usage Experiences in 2020
+          </a>
+        </li>
+        <li>
+          <a href="https://doi.org/10.1093/jcr/ucae003">
+            Beverland and coauthors: Consumer Work
+            and Agency in the Analog Revival
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What I want to add next</h2>
+
+      <ul>
+        <li>
+          More local places and information about
+          getting there
+        </li>
+        <li>
+          Photos and a way to sort the places by activity
+        </li>
+        <li>
+          More explanation of how borrowing equipment
+          makes this accessible
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="note">
+      Tyler Williams · ENGL 101<br>
+      Student project, not an official UMD website.
+    </p>
+  </footer>
+</body>
+</html>
+```
