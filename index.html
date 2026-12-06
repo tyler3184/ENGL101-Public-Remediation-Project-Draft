@@ -3,64 +3,152 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find record shops, camera borrowing, film labs, and online resources for UMD students.">
   <title>Analog Around UMD</title>
 
   <style>
+    :root {
+      --red: #a82032;
+      --ink: #232323;
+      --muted: #595959;
+      --line: #dedede;
+      --paper: #fff;
+      --background: #f7f7f7;
+    }
+
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
     body {
-      max-width: 850px;
-      margin: 30px auto;
-      padding: 0 20px;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      color: #222;
-      background: white;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--background);
     }
 
-    header {
-      border-bottom: 3px solid #b32632;
-      padding-bottom: 18px;
-    }
-
-    h1 {
-      margin-bottom: 0;
-      line-height: 1.2;
-    }
-
-    h2 {
-      margin-top: 32px;
-      line-height: 1.3;
-    }
-
-    h3 {
-      margin: 0 0 6px;
+    .container {
+      width: min(1080px, calc(100% - 40px));
+      margin: auto;
     }
 
     a {
-      color: #214e9b;
-      text-underline-offset: 3px;
+      color: var(--red);
+      text-underline-offset: 4px;
     }
 
-    nav,
-    .links,
-    .filters {
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #175f9e;
+      outline-offset: 5px;
+    }
+
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      padding: 20px 0;
+    }
+
+    .site-name {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-name span {
+      color: var(--red);
+    }
+
+    nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 20px;
+      gap: 8px 22px;
     }
 
     nav a {
+      color: var(--ink);
+      font-size: 14px;
+      text-decoration: none;
       padding: 6px 0;
+    }
+
+    nav a:hover {
+      color: var(--red);
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 56px 0 38px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
+
+    h1 {
+      max-width: 750px;
+      margin: 0;
+      font-size: clamp(36px, 6vw, 62px);
+      letter-spacing: -.045em;
+    }
+
+    .intro {
+      max-width: 670px;
+      margin: 20px 0 24px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .primary-link {
+      display: inline-block;
+      padding: 11px 19px;
+      background: var(--red);
+      color: white;
+      border-radius: 4px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .primary-link:hover {
+      background: #861a28;
     }
 
     .photos {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 24px;
+      gap: 18px;
+      margin-top: 34px;
     }
 
     figure {
@@ -70,86 +158,200 @@
     figure img {
       display: block;
       width: 100%;
-      aspect-ratio: 3 / 2;
+      height: auto;
+      aspect-ratio: 16 / 9;
       object-fit: cover;
-    }
-
-    figcaption,
-    .note {
-      font-size: 14px;
-      color: #555;
+      border-radius: 5px;
+      background: #e5e5e5;
     }
 
     figcaption {
-      margin-top: 5px;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .place {
-      border: 1px solid #ccc;
-      padding: 20px;
-      margin: 16px 0;
+    section {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
     }
 
-    .place p {
-      margin: 10px 0;
+    h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      letter-spacing: -.025em;
     }
 
-    .location {
-      color: #555;
+    .section-intro {
+      max-width: 720px;
+      margin: 0 0 22px;
+      color: var(--muted);
     }
 
-    .access {
-      background: #f5f5f5;
-      border-left: 3px solid #b32632;
-      padding: 2px 20px 16px;
-      margin-top: 28px;
+    .argument {
+      max-width: 780px;
     }
 
-    .access h2 {
-      margin-top: 18px;
+    .argument p {
+      margin: 0;
     }
 
     .filters {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    button {
-      padding: 8px 14px;
+    .filters button {
       min-height: 44px;
-      font: inherit;
-      color: #222;
+      padding: 8px 15px;
+      border: 1px solid #b5b5b5;
+      border-radius: 4px;
       background: white;
-      border: 1px solid #777;
-      border-radius: 3px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
       cursor: pointer;
     }
 
-    button[aria-pressed="true"] {
+    .filters button:hover {
+      border-color: var(--red);
+    }
+
+    .filters button[aria-pressed="true"] {
+      background: var(--red);
+      border-color: var(--red);
       color: white;
-      background: #b32632;
-      border-color: #b32632;
     }
 
-    a:focus-visible,
-    button:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid #214e9b;
-      outline-offset: 4px;
+    .result-count {
+      margin: 14px 0 20px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    li {
-      margin-bottom: 10px;
+    .place-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .place {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+
+    .type {
+      margin: 0 0 10px;
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      letter-spacing: -.02em;
+    }
+
+    .location {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .description {
+      margin: 0 0 14px;
+    }
+
+    .detail {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: auto;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .access-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .access-layout p {
+      margin-top: 0;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .steps li {
+      padding-left: 5px;
+      margin-bottom: 12px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .actions h3 {
+      font-size: 18px;
+    }
+
+    .actions p {
+      margin: 0;
+    }
+
+    .source-list {
+      max-width: 850px;
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .source-list li {
+      margin-bottom: 16px;
+      padding-left: 4px;
     }
 
     footer {
-      border-top: 1px solid #ccc;
-      margin-top: 35px;
-      padding: 15px 0;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer p {
+      margin: 0 0 12px;
     }
 
     summary {
       cursor: pointer;
-      padding: 8px 0;
+      width: fit-content;
+    }
+
+    details p {
+      max-width: 760px;
+      margin-top: 12px;
     }
 
     .skip {
@@ -158,29 +360,58 @@
     }
 
     .skip:focus {
-      position: static;
+      position: fixed;
+      left: 12px;
+      top: 12px;
+      padding: 10px;
+      background: white;
+      z-index: 10;
     }
 
     [hidden] {
       display: none !important;
     }
 
-    @media (max-width: 500px) {
-      body {
-        margin-top: 20px;
-        padding: 0 16px;
+    @media (max-width: 700px) {
+      .container {
+        width: calc(100% - 32px);
       }
 
-      h1 {
-        font-size: 30px;
+      .hero {
+        padding-top: 34px;
       }
 
-      .photos {
-        gap: 10px;
+      .place-grid,
+      .access-layout,
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .access-layout,
+      .actions {
+        gap: 20px;
       }
 
       .place {
-        padding: 16px;
+        padding: 20px;
+      }
+
+      .photos {
+        gap: 12px;
+      }
+
+      .intro {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 28px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
@@ -190,379 +421,423 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header>
-    <h1>Analog Around UMD</h1>
-    <p>Records, CDs, and photography around College Park.</p>
+    <div class="container topbar">
+      <a class="site-name" href="#home">
+        Analog <span>Around UMD</span>
+      </a>
 
-    <nav aria-label="Page sections">
-      <a href="#about">Why it matters</a>
-      <a href="#places">Find a place</a>
-      <a href="#involved">Get involved</a>
-      <a href="#sources">Sources</a>
-    </nav>
+      <nav aria-label="Main navigation">
+        <a href="#why">Why physical media?</a>
+        <a href="#explore">Explore</a>
+        <a href="#start">Getting started</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="main">
-    <div class="photos">
-      <figure>
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Top_view_of_a_turntable_%28Unsplash%29.jpg"
-          alt="Vinyl records and a turntable"
-          width="4896"
-          height="3264"
-          style="height:auto"
-        >
-        <figcaption>Make time for a whole album.</figcaption>
-      </figure>
+  <main id="main" class="container">
+    <div class="hero" id="home">
+      <p class="eyebrow">A student guide to College Park &amp; beyond</p>
+      <h1>Find your next record.<br>Try your next camera.</h1>
 
-      <figure>
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/4/49/Canon_AE-1_Program_%28Unsplash%29.jpg"
-          alt="A Canon AE-1 Program film camera on a wooden surface"
-          width="4920"
-          height="3276"
-          style="height:auto"
-        >
-        <figcaption>Try a different way of taking photos.</figcaption>
-      </figure>
+      <p class="intro">
+        Explore record shops, borrow equipment, learn film photography,
+        and find online resources to help you get started.
+      </p>
+
+      <a class="primary-link" href="#explore">Explore places &amp; resources</a>
+
+      <div class="photos">
+        <figure>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Top_view_of_a_turntable_%28Unsplash%29.jpg"
+            alt="Vinyl records beside a turntable"
+            width="4896"
+            height="3264"
+          >
+          <figcaption>Music you can hold, keep, and share.</figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/4/49/Canon_AE-1_Program_%28Unsplash%29.jpg"
+            alt="A Canon AE-1 Program film camera on a wooden surface"
+            width="4920"
+            height="3276"
+          >
+          <figcaption>A different way to make a photograph.</figcaption>
+        </figure>
+      </div>
     </div>
 
-    <section id="about">
-      <h2>Why physical media?</h2>
-
-      <p>
-        Streaming and phone cameras are convenient, but records, CDs,
-        and older cameras still have something to offer. A physical
-        album is something you can keep, lend, and connect memories to.
-        Working with a camera can also make you think more about how
-        you take a picture.
-      </p>
-
-      <p>
-        My argument is that we should keep these options available
-        alongside newer technology. You do not need a big collection
-        to get started. This guide helps UMD students find places to
-        browse, borrow, learn, and connect with other people who enjoy
-        music and photography.
-      </p>
-
-      <a href="#places">Find somewhere to start</a>
+    <section id="why">
+      <div class="argument">
+        <h2>Why keep physical media around?</h2>
+        <p>
+          Records, CDs, and older cameras give us ways to own music,
+          practice creative skills, and share interests with other people.
+          My argument is that these experiences deserve a place alongside
+          streaming and smartphones. Keeping them accessible means more
+          than selling equipment: it also means helping people borrow,
+          learn, and find a community.
+        </p>
+      </div>
     </section>
 
-    <section id="places">
-      <h2>A few places to start</h2>
-
-      <p>
-        Start on campus, try nearby Beltsville, or plan a trip farther
-        into the DC area.
+    <section id="explore">
+      <h2>Find a place to start</h2>
+      <p class="section-intro">
+        Five campus and regional destinations, plus four online resources.
+        Filter by location or interest.
       </p>
 
-      <div
-        class="filters"
-        role="group"
-        aria-label="Filter places by activity"
-        hidden
-      >
+      <div class="filters" role="group" aria-label="Filter resources" hidden>
         <button type="button" data-filter="all" aria-pressed="true">
-          All places
+          All resources
+        </button>
+        <button type="button" data-filter="local" aria-pressed="false">
+          In person
+        </button>
+        <button type="button" data-filter="online" aria-pressed="false">
+          Online
         </button>
         <button type="button" data-filter="music" aria-pressed="false">
           Records &amp; CDs
         </button>
-        <button type="button" data-filter="borrow" aria-pressed="false">
-          Borrow equipment
-        </button>
         <button type="button" data-filter="photo" aria-pressed="false">
           Photography
         </button>
+        <button type="button" data-filter="borrow" aria-pressed="false">
+          Borrow
+        </button>
       </div>
 
-      <p id="place-count" class="note" role="status">4 places</p>
+      <p class="result-count" id="result-count" role="status">
+        Showing all 9 resources
+      </p>
 
-      <article class="place" data-category="borrow photo">
-        <h3>UMD Libraries</h3>
-        <p class="location">
-          On campus · McKeldin Tech Desk, 2nd floor
-        </p>
+      <div class="place-grid">
+        <article class="place" data-category="local photo borrow">
+          <p class="type">On campus · Equipment lending</p>
+          <h3>UMD Libraries</h3>
+          <p class="location">McKeldin Library Tech Desk, 2nd floor</p>
+          <p class="description">
+            Explore camera and media equipment loans before buying your
+            own gear. Ask library staff which items fit your project.
+          </p>
+          <p class="detail">
+            Bring your UMD ID. Loan periods and reservation rules depend
+            on the item. Borrowed cameras are not necessarily film or
+            vintage models.
+          </p>
+          <div class="links">
+            <a href="https://www.lib.umd.edu/find/borrow/equipment">
+              Equipment list
+            </a>
+            <a href="https://www.lib.umd.edu/find/borrow/equipment/policy">
+              Loan rules
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=McKeldin+Library+University+of+Maryland"
+               aria-label="Find McKeldin Library on Google Maps">Map</a>
+          </div>
+        </article>
 
-        <p>
-          Ask about camera and media equipment loans before buying
-          your own gear. The library equipment page lists options and
-          borrowing details. Available cameras are not necessarily
-          film cameras or older models.
-        </p>
+        <article class="place" data-category="local music">
+          <p class="type">Nearby · Vinyl &amp; CDs</p>
+          <h3>Sonidos! Music &amp; More</h3>
+          <p class="location">
+            Beltsville · Attached to Atomic Music near Route 1 and Powder Mill Road
+          </p>
+          <p class="description">
+            Browse vinyl, CDs, and other media at an independent shop
+            that buys, sells, and trades.
+          </p>
+          <p class="detail">
+            Check current hours and stock with the shop. Contact them
+            before bringing a collection to sell or trade.
+          </p>
+          <div class="links">
+            <a href="https://www.sonidosmusicshop.com/">Shop website</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Sonidos+Music+and+More+Beltsville+Maryland"
+               aria-label="Find Sonidos on Google Maps">Map</a>
+          </div>
+        </article>
 
-        <p>
-          <strong>Before you go:</strong> Bring your UMD ID.
-          General-use equipment is first come, first served and
-          usually cannot be reserved or kept overnight. Specialty
-          equipment and longer loans have different requirements,
-          so check the specific item.
-        </p>
+        <article class="place" data-category="local music">
+          <p class="type">Washington, DC · Vinyl &amp; events</p>
+          <h3>Byrdland Records</h3>
+          <p class="location">1264 5th Street NE · Union Market area</p>
+          <p class="description">
+            Shop new and used records, explore turntables, or check
+            the calendar for in-store music activities.
+          </p>
+          <p class="detail">
+            Confirm hours and the date of any event before traveling.
+            This is a trip into DC rather than a campus stop.
+          </p>
+          <div class="links">
+            <a href="https://byrdlandrecords.com/">Shop website</a>
+            <a href="https://byrdlandrecords.com/events">Events</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Byrdland+Records+1264+5th+Street+NE+Washington+DC"
+               aria-label="Find Byrdland Records on Google Maps">Map</a>
+          </div>
+        </article>
 
-        <div class="links">
-          <a href="https://www.lib.umd.edu/find/borrow/equipment">
-            Browse equipment
-          </a>
-          <a href="https://www.lib.umd.edu/find/borrow/equipment/policy">
-            Loan rules
-          </a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=McKeldin+Library+University+of+Maryland">
-            Map
-          </a>
-        </div>
-      </article>
+        <article class="place" data-category="local photo">
+          <p class="type">Glen Echo, MD · Classes &amp; darkroom</p>
+          <h3>Photoworks</h3>
+          <p class="location">Glen Echo Park · 7300 MacArthur Boulevard</p>
+          <p class="description">
+            Learn photography through courses or use a community
+            black-and-white darkroom if you already have printing experience.
+          </p>
+          <p class="detail">
+            Beginners should start with the course listings. Open lab
+            has fees; darkroom chemistry is provided, but you bring paper.
+          </p>
+          <div class="links">
+            <a href="https://www.glenechophotoworks.org/courses">Classes</a>
+            <a href="https://www.glenechophotoworks.org/labs">Lab access &amp; fees</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Photoworks+7300+MacArthur+Boulevard+Glen+Echo+MD"
+               aria-label="Find Photoworks on Google Maps">Map</a>
+          </div>
+        </article>
 
-      <article class="place" data-category="music">
-        <h3>Sonidos! Music &amp; More</h3>
-        <p class="location">
-          Beltsville · Attached to Atomic Music, near Route 1 and
-          Powder Mill Road
-        </p>
+        <article class="place" data-category="local photo">
+          <p class="type">Washington, DC · Film developing</p>
+          <h3>District Camera</h3>
+          <p class="location">1225 I Street NW, Suite 110</p>
+          <p class="description">
+            A place to take exposed film for developing and scanning.
+            District Camera also has locations in Arlington and Burke.
+          </p>
+          <p class="detail">
+            Ask about your film type, processing price, scan options,
+            and turnaround before dropping off a roll.
+          </p>
+          <div class="links">
+            <a href="https://www.districtcamera.com/pages/store-locator">
+              Store locations
+            </a>
+            <a href="https://film.districtcamera.com/faq/">Film lab details</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=District+Camera+1225+I+Street+NW+Washington+DC"
+               aria-label="Find District Camera in DC on Google Maps">Map</a>
+          </div>
+        </article>
 
-        <p>
-          A nearby independent shop that buys, sells, and trades
-          vinyl and CDs, along with other media. Browse for a favorite
-          album or ask for a recommendation.
-        </p>
+        <article class="place" data-category="online music">
+          <p class="type">Online · Music from artists &amp; labels</p>
+          <h3>Bandcamp</h3>
+          <p class="description">
+            Discover artists, preview music, and look for physical releases
+            such as vinyl, CDs, and cassettes on artist and label pages.
+          </p>
+          <p class="detail">
+            Select the physical format before ordering. Availability,
+            shipping costs, and fulfillment vary by seller.
+          </p>
+          <div class="links">
+            <a href="https://bandcamp.com/">Explore Bandcamp</a>
+            <a href="https://bandcamp.com/about">How it works</a>
+          </div>
+        </article>
 
-        <p>
-          <strong>Before you go:</strong> Check with the shop for
-          current hours and stock. Contact them first if you want
-          to sell or trade a collection.
-        </p>
+        <article class="place" data-category="online music">
+          <p class="type">Online · Record &amp; CD marketplace</p>
+          <h3>Discogs</h3>
+          <p class="description">
+            Search for a particular album or edition and compare listings
+            by format, condition, and price.
+          </p>
+          <p class="detail">
+            Check seller ratings, condition descriptions, and shipping
+            charges when comparing copies.
+          </p>
+          <div class="links">
+            <a href="https://www.discogs.com/">Explore Discogs</a>
+            <a href="https://support.discogs.com/hc/en-us/articles/47366145329421-How-To-Search-Filter-Marketplace-Listings">
+              Search guide
+            </a>
+          </div>
+        </article>
 
-        <div class="links">
-          <a href="https://www.sonidosmusicshop.com/">
-            Shop website &amp; contact
-          </a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Sonidos+Music+and+More+Beltsville+Maryland">
-            Map
-          </a>
-        </div>
-      </article>
+        <article class="place" data-category="online photo">
+          <p class="type">Online · Used camera equipment</p>
+          <h3>KEH</h3>
+          <p class="description">
+            Browse used film cameras, digital cameras, and lenses.
+            Useful for researching models and comparing equipment.
+          </p>
+          <p class="detail">
+            Read the condition grade and included accessories.
+            Check lens compatibility and whether a listing is body-only.
+          </p>
+          <div class="links">
+            <a href="https://www.keh.com/">Browse used equipment</a>
+          </div>
+        </article>
 
-      <article class="place" data-category="music">
-        <h3>Byrdland Records</h3>
-        <p class="location">
-          Union Market, DC · 1264 5th Street NE
-        </p>
-
-        <p>
-          A farther-away option for new and used vinyl, turntables,
-          and music gear. The shop also maintains an events page
-          for listening parties and other in-store activities.
-        </p>
-
-        <p>
-          <strong>Before you go:</strong> Check the date on each
-          event listing and confirm current hours. Plan transportation
-          from College Park ahead of time.
-        </p>
-
-        <div class="links">
-          <a href="https://byrdlandrecords.com/">Shop website</a>
-          <a href="https://byrdlandrecords.com/events">Event listings</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Byrdland+Records+1264+5th+Street+NE+Washington+DC">
-            Map
-          </a>
-        </div>
-      </article>
-
-      <article class="place" data-category="photo">
-        <h3>Photoworks at Glen Echo Park</h3>
-        <p class="location">
-          Glen Echo, MD · 7300 MacArthur Boulevard
-        </p>
-
-        <p>
-          A community photography space with courses, a traditional
-          black-and-white darkroom, and a digital lab. This is a
-          regional trip rather than a campus resource.
-        </p>
-
-        <p>
-          <strong>Before you go:</strong> Independent open lab is
-          for people with printing experience. Beginners should
-          explore courses first. The traditional darkroom is listed
-          at $15 per hour; chemistry is supplied, but you bring paper.
-          Recheck fees and open lab hours before visiting.
-        </p>
-
-        <div class="links">
-          <a href="https://www.glenechophotoworks.org/labs">
-            Darkroom details
-          </a>
-          <a href="https://www.glenechophotoworks.org/courses">
-            Photography courses
-          </a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Photoworks+7300+MacArthur+Boulevard+Glen+Echo+MD">
-            Map
-          </a>
-        </div>
-      </article>
+        <article class="place" data-category="online photo">
+          <p class="type">Online · Learn film photography</p>
+          <h3>ILFORD Photo</h3>
+          <p class="description">
+            Read beginner guides and watch short introductions to
+            film cameras, exposure, film types, and darkroom printing.
+          </p>
+          <p class="detail">
+            A useful starting point before buying film or signing up
+            for a class. The guides focus on film, especially black-and-white.
+          </p>
+          <div class="links">
+            <a href="https://www.ilfordphoto.com/beginners-guide/">
+              Beginner’s guide
+            </a>
+          </div>
+        </article>
+      </div>
 
       <p class="note">
-        Information checked December 6, 2026 using the official
-        websites linked above. Stock, equipment availability,
-        hours, fees, and event schedules can change.
+        Information checked December 6, 2026. Official links provide
+        current hours, stock, eligibility, fees, and schedules.
       </p>
     </section>
 
-    <section class="access" aria-labelledby="access-title">
-      <h2 id="access-title">Start without buying everything</h2>
+    <section id="start">
+      <div class="access-layout">
+        <div>
+          <h2>Try it before building a collection.</h2>
+          <p>
+            Libraries make photography more accessible by letting students
+            use equipment without purchasing it. Shared darkrooms offer
+            space and tools that would be difficult to keep in a dorm,
+            although lab fees and supplies still need to be budgeted for.
+          </p>
+        </div>
 
-      <p>
-        Cost can make physical media feel hard to get into.
-        Libraries and shared equipment help because you can try
-        a camera without buying one first. Community labs also
-        let people use equipment they could not easily keep in
-        a dorm, although lab fees and supplies still cost money.
-      </p>
-
-      <ol>
-        <li>
-          Look through the library equipment list and ask which
-          camera fits what you want to try.
-        </li>
-        <li>
-          Check eligibility, loan length, pickup location, and
-          any overdue or damage charges.
-        </li>
-        <li>
-          Start small: a campus photo walk or an album you can
-          play on equipment you already have access to.
-        </li>
-      </ol>
-
-      <p class="note">
-        Borrowing a digital camera can be a first step into
-        hands-on photography. It does not guarantee access to
-        vintage or film equipment.
-      </p>
+        <ol class="steps">
+          <li>
+            <strong>Choose one activity.</strong>
+            Try an album listening session, a campus photo walk,
+            or an introductory photography class.
+          </li>
+          <li>
+            <strong>Check what you can borrow.</strong>
+            Ask the library about equipment, eligibility, loan length,
+            and return requirements. For music, start with a player
+            you or a friend already owns.
+          </li>
+          <li>
+            <strong>Count the full cost.</strong>
+            Include shipping for online orders and film, developing,
+            scans, or paper for photography.
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section id="involved">
-      <h2>Do something with it</h2>
+      <h2>Get involved</h2>
 
-      <ul>
-        <li>
-          <strong>Join a local activity.</strong>
-          Check
-          <a href="https://byrdlandrecords.com/events">
-            Byrdland’s event listings
-          </a>
-          or
-          <a href="https://www.glenechophotoworks.org/courses">
-            Photoworks’ classes
-          </a>
-          for something that fits your interests and budget.
-        </li>
+      <div class="actions">
+        <div>
+          <h3>Go with someone</h3>
+          <p>
+            Browse a record shop together or organize a CD swap or
+            photo walk. These are activities you can arrange with friends.
+          </p>
+        </div>
 
-        <li>
-          <strong>Help a community art space.</strong>
-          Photoworks lists
-          <a href="https://www.glenechophotoworks.org/volunteer">
-            volunteer opportunities
-          </a>
-          for gallery sitting and event setup. Contact the organizer
-          about current needs.
-        </li>
+        <div>
+          <h3>Find a local event</h3>
+          <p>
+            Check
+            <a href="https://byrdlandrecords.com/events">Byrdland’s listings</a>
+            for upcoming in-store activities. Confirm dates before going.
+          </p>
+        </div>
 
-        <li>
-          <strong>Bring a friend.</strong>
-          Organize a CD swap, listen to an album together, or
-          take a photo walk around campus. These are ideas you can
-          organize, not scheduled UMD events.
-        </li>
-      </ul>
-
-      <p>
-        You do not have to give up streaming or your phone.
-        Try one different way of listening or creating and
-        see what you enjoy.
-      </p>
+        <div>
+          <h3>Help an art space</h3>
+          <p>
+            Explore
+            <a href="https://www.glenechophotoworks.org/volunteer">
+              volunteering at Photoworks</a>,
+            including gallery sitting and helping with event setup.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section id="sources">
-      <h2>The research behind this</h2>
+      <h2>Behind the argument</h2>
 
-      <p>
-        My research paper focused on ownership, creativity, and
-        the connections people make through older media.
-        Two sources helped shape that argument:
-      </p>
-
-      <ul>
+      <ul class="source-list">
         <li>
           <a href="https://meiea.org/Journal/Vol20/Rashidi">
-            Waleed Rashidi, “Young Adults’ Compact Disc Usage
-            Experiences in 2020”
+            Waleed Rashidi, “Young Adults’ Compact Disc Usage Experiences
+            in 2020”
           </a>
-          — This study of 52 young adults discusses reasons for
-          using CDs, including collecting and supporting artists.
-          It shows that physical and digital listening can exist
-          together, but does not represent every student.
+          — A study of 52 young adults that explores collecting,
+          supporting artists, and using CDs alongside digital music.
         </li>
 
         <li>
           <a href="https://academic.oup.com/jcr/article/51/4/719/7582292">
             Michael B. Beverland, Karen V. Fernandez, and Giana M.
-            Eckhardt, “Consumer Work and Agency in the Analog
-            Revival” (2024)
+            Eckhardt, “Consumer Work and Agency in the Analog Revival”
+            (2024)
           </a>
-          — This study explores vinyl, film photography, and analog
-          synthesizers. It helps explain how learning to use these
-          technologies can give people a sense of involvement
+          — Research on vinyl, film photography, and analog synthesizers
+          that examines how hands-on effort can create a sense of involvement
           and control.
         </li>
       </ul>
 
-      <p>
-        These sources support keeping different ways of listening
-        and creating available. They do not mean older technology
-        is always better or more affordable.
+      <p class="note">
+        These studies help explain the value people find in physical
+        media; they do not establish that older technology is always
+        better or cheaper.
       </p>
     </section>
   </main>
 
   <footer>
-    <p class="note">
-      Tyler Williams · ENGL 101 public remediation project<br>
-      Student project, not an official UMD website.
-    </p>
-
-    <details class="note">
-      <summary>Photo credits</summary>
+    <div class="container">
       <p>
-        Record photo:
-        <a href="https://commons.wikimedia.org/wiki/File:Top_view_of_a_turntable_(Unsplash).jpg">
-          Mink Mingle
-        </a>.
-        Camera photo:
-        <a href="https://commons.wikimedia.org/wiki/File:Canon_AE-1_Program_(Unsplash).jpg">
-          Mark Solarski
-        </a>.
-        Both via Wikimedia Commons under
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/">
-          CC0
-        </a>.
-        These show examples of physical media, not local venues
-        or equipment available to borrow.
+        <strong>Analog Around UMD</strong><br>
+        Tyler Williams · ENGL 101 public remediation project<br>
+        Independent student project. Not an official UMD website.
       </p>
-    </details>
+
+      <details>
+        <summary>Photo credits</summary>
+        <p>
+          Record photograph:
+          <a href="https://commons.wikimedia.org/wiki/File:Top_view_of_a_turntable_(Unsplash).jpg">
+            Mink Mingle</a>.
+          Camera photograph:
+          <a href="https://commons.wikimedia.org/wiki/File:Canon_AE-1_Program_(Unsplash).jpg">
+            Mark Solarski</a>.
+          Both via Wikimedia Commons under
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>,
+          displayed with cropping. Images illustrate physical media;
+          they do not show local shops or available loan equipment.
+        </p>
+      </details>
+    </div>
   </footer>
 
   <script>
-    const filters = document.querySelector(".filters");
-    const buttons = filters.querySelectorAll("button");
-    const places = document.querySelectorAll(".place");
-    const countText = document.getElementById("place-count");
+    const filterGroup = document.querySelector(".filters");
+    const buttons = filterGroup.querySelectorAll("button");
+    const resources = document.querySelectorAll(".place");
+    const resultCount = document.getElementById("result-count");
 
-    filters.hidden = false;
+    filterGroup.hidden = false;
 
     buttons.forEach(button => {
       button.addEventListener("click", () => {
-        const category = button.dataset.filter;
+        const selected = button.dataset.filter;
         let count = 0;
 
         buttons.forEach(item => {
@@ -572,20 +847,19 @@
           );
         });
 
-        places.forEach(place => {
-          const categories = place.dataset.category.split(" ");
-          const show =
-            category === "all" || categories.includes(category);
+        resources.forEach(resource => {
+          const categories = resource.dataset.category.split(" ");
+          const matches =
+            selected === "all" || categories.includes(selected);
 
-          place.hidden = !show;
+          resource.hidden = !matches;
 
-          if (show) {
-            count++;
-          }
+          if (matches) count++;
         });
 
-        countText.textContent =
-          count + (count === 1 ? " place" : " places");
+        resultCount.textContent = selected === "all"
+          ? `Showing all ${count} resources`
+          : `Showing ${count} ${count === 1 ? "resource" : "resources"} · ${button.textContent.trim()}`;
       });
     });
   </script>
