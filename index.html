@@ -17,13 +17,27 @@
       font-family: Arial, sans-serif;
       font-size: 16px;
       line-height: 1.65;
-      color: #292929;
-      background: #fff;
+      color: #222;
+      background: white;
     }
 
     header {
-      padding-bottom: 20px;
-      border-bottom: 3px solid #9e2935;
+      margin-bottom: 25px;
+      padding: 24px;
+      background: #a82032;
+      color: white;
+    }
+
+    header h1 {
+      margin-top: 0;
+    }
+
+    header a {
+      color: white;
+    }
+
+    header a:focus-visible {
+      outline-color: white;
     }
 
     h1 {
@@ -33,13 +47,13 @@
 
     header p {
       margin-top: 0;
-      color: #555;
     }
 
     nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px 22px;
+      margin-top: 18px;
     }
 
     a {
@@ -51,23 +65,22 @@
       text-decoration-thickness: 2px;
     }
 
-    a:focus-visible,
-    summary:focus-visible {
+    a:focus-visible {
       outline: 3px solid #225c97;
       outline-offset: 4px;
     }
 
     section {
-      margin-top: 35px;
+      margin-top: 40px;
     }
 
     h2 {
-      margin-bottom: 12px;
+      margin-bottom: 15px;
       font-size: 24px;
     }
 
     h3 {
-      margin: 0 0 5px;
+      margin: 0 0 6px;
       font-size: 19px;
     }
 
@@ -75,22 +88,14 @@
       margin: 0 0 14px;
     }
 
-    .intro {
-      margin-top: 25px;
-    }
-
     .photos {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      margin: 25px 0;
+      gap: 16px;
+      margin: 30px 0;
     }
 
-    figure {
-      margin: 0;
-    }
-
-    figure img {
+    .photos img {
       display: block;
       width: 100%;
       height: auto;
@@ -98,77 +103,49 @@
       object-fit: cover;
     }
 
-    figcaption {
-      margin-top: 6px;
-      font-size: 14px;
-      color: #555;
-    }
-
     .online-resources {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px 30px;
+      gap: 24px 35px;
       margin-top: 20px;
     }
 
-    .online-resource {
-      padding-bottom: 10px;
-      border-bottom: 1px solid #ddd;
-    }
-
-    .online-resource p {
-      margin-bottom: 8px;
+    .online-resources p {
+      margin-bottom: 0;
     }
 
     .place {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 25px;
-      padding: 22px 0;
-      border-bottom: 1px solid #ddd;
+      margin: 28px 0;
     }
 
     .address {
-      margin: 6px 0 0;
-      color: #555;
-      font-size: 14px;
+      margin-bottom: 7px;
+      font-size: 15px;
     }
 
-    .place p:last-child {
-      margin-bottom: 0;
+    .place p {
+      margin-bottom: 8px;
     }
 
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 14px;
+      gap: 8px 20px;
+      font-size: 15px;
     }
 
     li {
       margin-bottom: 12px;
     }
 
-    .note {
-      font-size: 14px;
-      color: #555;
-    }
-
     footer {
-      margin-top: 40px;
-      padding: 20px 0;
-      border-top: 1px solid #ccc;
+      margin-top: 45px;
+      padding-bottom: 20px;
       font-size: 14px;
-      color: #555;
     }
 
-    summary {
-      cursor: pointer;
-      width: fit-content;
-    }
-
-    details p {
-      margin-top: 10px;
+    footer p {
+      margin-bottom: 10px;
     }
 
     .skip {
@@ -190,13 +167,9 @@
         font-size: 28px;
       }
 
-      .online-resources,
-      .place {
+      .online-resources {
         grid-template-columns: 1fr;
-      }
-
-      .place {
-        gap: 10px;
+        gap: 22px;
       }
 
       .photos {
@@ -222,439 +195,286 @@
   </header>
 
   <main id="main">
-    <p class="intro">
+    <p>
       Interested in physical media but not sure where to start?
-      These websites can help you explore music and photography before
-      buying anything. Below them are places around College Park and
-      the DC area where you can browse, borrow equipment, or learn.
+      Explore these websites, then find a place around College Park
+      or DC to browse music, borrow equipment, or try photography.
     </p>
 
     <section id="online">
       <h2>Start online</h2>
 
       <div class="online-resources">
-        <article class="online-resource">
+        <article>
           <h3><a href="https://bandcamp.com/">Bandcamp</a></h3>
           <p>
-            Discover artists, listen to music, and look for physical
-            releases such as vinyl, CDs, and tapes.
-          </p>
-          <p class="note">
-            Check that you selected a physical copy rather than just
-            a download. Shipping and availability depend on the seller.
+            Discover artists, listen to music, and find vinyl,
+            CDs, and tapes sold by artists and labels.
           </p>
         </article>
 
-        <article class="online-resource">
+        <article>
           <h3><a href="https://www.discogs.com/">Discogs</a></h3>
           <p>
-            Search for a particular album or edition and compare
-            copies listed by different sellers.
-          </p>
-          <p class="note">
-            Read the condition description, seller ratings, and
-            shipping cost before ordering.
+            Find specific albums, explore releases,
+            and compare copies from different sellers.
           </p>
         </article>
 
-        <article class="online-resource">
+        <article>
           <h3><a href="https://www.keh.com/">KEH</a></h3>
           <p>
             Browse used film cameras, digital cameras, and lenses.
-            Useful for comparing models before choosing equipment.
-          </p>
-          <p class="note">
-            Check the condition grade, included accessories, and
-            whether a camera listing includes a lens.
           </p>
         </article>
 
-        <article class="online-resource">
+        <article>
           <h3>
             <a href="https://www.ilfordphoto.com/beginners-guide/">
               ILFORD Photo
             </a>
           </h3>
           <p>
-            Learn the basics of film photography through beginner
-            guides and short videos about cameras, exposure, and printing.
-          </p>
-          <p class="note">
-            A useful starting point before buying film or taking
-            a darkroom class.
+            Learn about film photography, exposure, and darkroom
+            printing through beginner guides and videos.
           </p>
         </article>
       </div>
     </section>
 
     <div class="photos">
-      <figure>
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Top_view_of_a_turntable_%28Unsplash%29.jpg"
-          alt="Vinyl records and a turntable"
-          width="4896"
-          height="3264"
-        >
-        <figcaption>Explore music beyond a playlist.</figcaption>
-      </figure>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Top_view_of_a_turntable_%28Unsplash%29.jpg"
+        alt="Vinyl records and a turntable"
+        width="4896"
+        height="3264"
+      >
 
-      <figure>
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/4/49/Canon_AE-1_Program_%28Unsplash%29.jpg"
-          alt="A Canon AE-1 Program film camera on a wooden surface"
-          width="4920"
-          height="3276"
-        >
-        <figcaption>Try a different way of taking photos.</figcaption>
-      </figure>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/4/49/Canon_AE-1_Program_%28Unsplash%29.jpg"
+        alt="A Canon AE-1 Program film camera on a wooden surface"
+        width="4920"
+        height="3276"
+      >
     </div>
 
     <section id="places">
       <h2>Places to visit</h2>
       <p>
-        These nine locations include campus equipment lending, record
-        shops, a film lab, and a community darkroom. Some are nearby;
-        others require a trip into DC or farther into Maryland.
+        locations on campus and around Maryland and DC.
       </p>
 
       <article class="place">
-        <div>
-          <h3>UMD Libraries</h3>
-          <p class="address">
-            College Park<br>
-            McKeldin Library Tech Desk, 2nd floor
-          </p>
-        </div>
-        <div>
-          <p>
-            Ask about camera and media equipment loans before buying
-            your own gear. Bring your UMD ID and check the specific
-            item’s eligibility, availability, and return rules.
-            Film or vintage cameras are not guaranteed.
-          </p>
-          <div class="links">
-            <a href="https://www.lib.umd.edu/find/borrow/equipment">
-              Equipment list
-            </a>
-            <a href="https://www.lib.umd.edu/find/borrow/equipment/policy">
-              Borrowing rules
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=McKeldin+Library+University+of+Maryland"
-               aria-label="Map to McKeldin Library">Map</a>
-          </div>
+        <h3>UMD Libraries</h3>
+        <p class="address">
+          College Park · McKeldin Library Tech Desk, 2nd floor
+        </p>
+        <p>
+          Ask about camera and media equipment loans. Bring your UMD ID
+          and check the item’s borrowing rules.
+        </p>
+        <div class="links">
+          <a href="https://www.lib.umd.edu/find/borrow/equipment">
+            Equipment list
+          </a>
+          <a href="https://www.lib.umd.edu/find/borrow/equipment/policy">
+            Borrowing rules
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=McKeldin+Library+University+of+Maryland"
+             aria-label="Map to McKeldin Library">Map</a>
         </div>
       </article>
 
       <article class="place">
-        <div>
-          <h3>Sonidos! Music &amp; More</h3>
-          <p class="address">
-            Beltsville, MD<br>
-            Attached to Atomic Music near Route 1 and Powder Mill Road
-          </p>
-        </div>
-        <div>
-          <p>
-            An independent shop that buys, sells, and trades vinyl,
-            CDs, and other media. Browse for an album or ask for a
-            recommendation. Contact the shop before bringing a
-            collection to sell.
-          </p>
-          <div class="links">
-            <a href="https://www.sonidosmusicshop.com/">Shop website</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Sonidos+Music+and+More+Beltsville+Maryland"
-               aria-label="Map to Sonidos">Map</a>
-          </div>
+        <h3>Sonidos! Music &amp; More</h3>
+        <p class="address">
+          Beltsville · Attached to Atomic Music near Route 1 and Powder Mill Road
+        </p>
+        <p>
+          An independent shop that buys, sells, and trades vinyl,
+          CDs, and other media.
+        </p>
+        <div class="links">
+          <a href="https://www.sonidosmusicshop.com/">Website</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Sonidos+Music+and+More+Beltsville+Maryland"
+             aria-label="Map to Sonidos">Map</a>
         </div>
       </article>
 
       <article class="place">
-        <div>
-          <h3>Shady Lane Records</h3>
-          <p class="address">
-            Hyattsville, MD<br>
-            4208 Gallatin Street
-          </p>
-        </div>
-        <div>
-          <p>
-            A record-shopping stop in downtown Hyattsville.
-            Formerly Red Onion Records, the shop’s existing website
-            confirms the new name and location.
-          </p>
-          <div class="links">
-            <a href="https://www.redonionrecords.com/">Shop information</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Shady+Lane+Records+4208+Gallatin+Street+Hyattsville"
-               aria-label="Map to Shady Lane Records">Map</a>
-          </div>
+        <h3>Shady Lane Records</h3>
+        <p class="address">Hyattsville · 4208 Gallatin Street</p>
+        <p>
+          A record shop in downtown Hyattsville.
+        </p>
+        <div class="links">
+          <a href="https://www.redonionrecords.com/">Website</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Shady+Lane+Records+4208+Gallatin+Street+Hyattsville"
+             aria-label="Map to Shady Lane Records">Map</a>
         </div>
       </article>
 
       <article class="place">
-        <div>
-          <h3>Byrdland Records</h3>
-          <p class="address">
-            Union Market area, DC<br>
-            1264 5th Street NE
-          </p>
-        </div>
-        <div>
-          <p>
-            Browse new and used vinyl, turntables, and music gear.
-            The shop also lists in-store activities online.
-            Check event dates before planning your visit.
-          </p>
-          <div class="links">
-            <a href="https://byrdlandrecords.com/">Shop website</a>
-            <a href="https://byrdlandrecords.com/events">Events</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Byrdland+Records+Washington+DC"
-               aria-label="Map to Byrdland Records">Map</a>
-          </div>
+        <h3>Byrdland Records</h3>
+        <p class="address">Washington, DC · 1264 5th Street NE</p>
+        <p>
+          New and used vinyl, turntables, and music gear near Union Market,
+          with in-store activities listed online.
+        </p>
+        <div class="links">
+          <a href="https://byrdlandrecords.com/">Website</a>
+          <a href="https://byrdlandrecords.com/events">Events</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Byrdland+Records+Washington+DC"
+             aria-label="Map to Byrdland Records">Map</a>
         </div>
       </article>
 
       <article class="place">
-        <div>
-          <h3>Joint Custody — U Street</h3>
-          <p class="address">
-            Washington, DC<br>
-            1530 U Street NW
-          </p>
-        </div>
-        <div>
-          <p>
-            Browse records, tapes, music memorabilia, and vintage
-            clothing. The store also buys collections; contact
-            staff ahead of time about larger collections.
-          </p>
-          <div class="links">
-            <a href="https://jointcustodydc.com/pages/record-store">
-              Store information
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Joint+Custody+1530+U+Street+NW+Washington+DC"
-               aria-label="Map to Joint Custody U Street">Map</a>
-          </div>
+        <h3>Joint Custody — U Street</h3>
+        <p class="address">Washington, DC · 1530 U Street NW</p>
+        <p>
+          Browse records, tapes, music memorabilia, and vintage clothing.
+        </p>
+        <div class="links">
+          <a href="https://jointcustodydc.com/pages/record-store">Website</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Joint+Custody+1530+U+Street+NW+Washington+DC"
+             aria-label="Map to Joint Custody U Street">Map</a>
         </div>
       </article>
 
       <article class="place">
-        <div>
-          <h3>Joint Custody — Takoma</h3>
-          <p class="address">
-            Washington, DC<br>
-            6918 4th Street NW
-          </p>
-        </div>
-        <div>
-          <p>
-            A second location for vinyl, tapes, vintage gear,
-            and clothing. Choose the branch that fits your trip,
-            and ask about stock if you want a particular release.
-          </p>
-          <div class="links">
-            <a href="https://jointcustodydc.com/pages/record-store">
-              Store information
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Joint+Custody+6918+4th+Street+NW+Washington+DC"
-               aria-label="Map to Joint Custody Takoma">Map</a>
-          </div>
+        <h3>Joint Custody — Takoma</h3>
+        <p class="address">Washington, DC · 6918 4th Street NW</p>
+        <p>
+          Joint Custody’s second location, with records, tapes,
+          vintage gear, and clothing.
+        </p>
+        <div class="links">
+          <a href="https://jointcustodydc.com/pages/record-store">Website</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Joint+Custody+6918+4th+Street+NW+Washington+DC"
+             aria-label="Map to Joint Custody Takoma">Map</a>
         </div>
       </article>
 
       <article class="place">
-        <div>
-          <h3>Smash! Records</h3>
-          <p class="address">
-            Adams Morgan, DC<br>
-            2314 18th Street NW, 1st floor
-          </p>
-        </div>
-        <div>
-          <p>
-            A long-running music and clothing shop focused on
-            punk and alternative culture. Contact the store for
-            current hours and specific stock.
-          </p>
-          <div class="links">
-            <a href="https://smashrecords.wordpress.com/contact-smash-records/">
-              Store contact
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Smash+Records+2314+18th+Street+NW+Washington+DC"
-               aria-label="Map to Smash Records">Map</a>
-          </div>
+        <h3>Smash! Records</h3>
+        <p class="address">
+          Washington, DC · 2314 18th Street NW, 1st floor
+        </p>
+        <p>
+          A music and clothing shop in Adams Morgan focused on
+          punk and alternative.
+        </p>
+        <div class="links">
+          <a href="https://smashrecords.wordpress.com/contact-smash-records/">
+            Website
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Smash+Records+2314+18th+Street+NW+Washington+DC"
+             aria-label="Map to Smash Records">Map</a>
         </div>
       </article>
 
       <article class="place">
-        <div>
-          <h3>District Camera</h3>
-          <p class="address">
-            Washington, DC<br>
-            1225 I Street NW, Suite 110
-          </p>
-        </div>
-        <div>
-          <p>
-            Take exposed film for developing and scanning.
-            Ask about your film type, processing price, scan
-            options, and turnaround before dropping off a roll.
-            Additional stores are in Arlington and Burke.
-          </p>
-          <div class="links">
-            <a href="https://www.districtcamera.com/pages/store-locator">
-              Store locations
-            </a>
-            <a href="https://film.districtcamera.com/faq/">Film lab details</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=District+Camera+1225+I+Street+NW+Washington+DC"
-               aria-label="Map to District Camera DC">Map</a>
-          </div>
+        <h3>District Camera</h3>
+        <p class="address">
+          Washington, DC · 1225 I Street NW, Suite 110
+        </p>
+        <p>
+          A place to take film for developing and scanning.
+        </p>
+        <div class="links">
+          <a href="https://www.districtcamera.com/pages/store-locator">
+            Website
+          </a>
+          <a href="https://film.districtcamera.com/faq/">Film lab</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=District+Camera+1225+I+Street+NW+Washington+DC"
+             aria-label="Map to District Camera DC">Map</a>
         </div>
       </article>
 
       <article class="place">
-        <div>
-          <h3>Photoworks</h3>
-          <p class="address">
-            Glen Echo Park, MD<br>
-            7300 MacArthur Boulevard
-          </p>
-        </div>
-        <div>
-          <p>
-            Take a photography course or use a community
-            black-and-white darkroom if you have printing experience.
-            Beginners should explore classes first. Open lab has
-            fees; chemistry is supplied, but you bring paper.
-          </p>
-          <div class="links">
-            <a href="https://www.glenechophotoworks.org/courses">Classes</a>
-            <a href="https://www.glenechophotoworks.org/labs">Lab access</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Photoworks+Glen+Echo+Park+Maryland"
-               aria-label="Map to Photoworks">Map</a>
-          </div>
+        <h3>Photoworks</h3>
+        <p class="address">
+          Glen Echo Park, MD · 7300 MacArthur Boulevard
+        </p>
+        <p>
+          Photography classes and a community darkroom.
+          Open lab requires printing experience and has fees.
+        </p>
+        <div class="links">
+          <a href="https://www.glenechophotoworks.org/courses">Classes</a>
+          <a href="https://www.glenechophotoworks.org/labs">Darkroom</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Photoworks+Glen+Echo+Park+Maryland"
+             aria-label="Map to Photoworks">Map</a>
         </div>
       </article>
-
-      <p class="note" style="margin-top: 18px;">
-        Location information checked December 6, 2026.
-        Check official websites for current hours, stock, fees,
-        equipment availability, and event schedules.
-        The list includes two Joint Custody branches.
-      </p>
     </section>
 
     <section id="getting-started">
       <h2>You do not need to buy everything</h2>
       <p>
-        Libraries make photography easier to try because students can
-        borrow equipment instead of purchasing it. Community labs also
-        provide tools and space that would be difficult to keep in a dorm,
-        although supplies and lab fees still cost money.
+        Borrowing a camera from the library gives students a way to try
+        photography without buying equipment first. Community darkrooms
+        also provide space and tools that would be difficult to keep
+        in a dorm, although lab fees and supplies still cost money.
       </p>
-
-      <ul>
-        <li>
-          <strong>Borrow first.</strong>
-          Ask UMD Libraries about equipment that fits your project,
-          how long you can keep it, and the return requirements.
-        </li>
-        <li>
-          <strong>Start with one activity.</strong>
-          Listen to an album with a friend who has a player,
-          organize a CD swap, or take a campus photo walk.
-        </li>
-        <li>
-          <strong>Check the full cost.</strong>
-          Include shipping for online purchases and developing,
-          scanning, or printing costs for film photography.
-        </li>
-      </ul>
-    </section>
-
-    <section id="involved">
-      <h2>Ways to get involved</h2>
-      <ul>
-        <li>
-          Look through
-          <a href="https://byrdlandrecords.com/events">Byrdland’s event listings</a>
-          for in-store music activities.
-        </li>
-        <li>
-          Explore
-          <a href="https://www.glenechophotoworks.org/courses">
-            photography classes at Photoworks</a>.
-        </li>
-        <li>
-          Ask about
-          <a href="https://www.glenechophotoworks.org/volunteer">
-            volunteering at Photoworks</a>,
-          including gallery sitting and event setup.
-        </li>
-        <li>
-          Invite friends to a shop visit, listening night, or photo walk.
-          These are ideas to organize yourself, not scheduled UMD events.
-        </li>
-      </ul>
+      <p>
+        Start small: use a player you or a friend already owns,
+        borrow equipment for a photo walk, or take an introductory
+        class. For film photography, remember to include developing
+        and scanning in your budget.
+      </p>
     </section>
 
     <section id="research">
       <h2>Why physical media still matters</h2>
       <p>
-        My research paper argues that records, CDs, and older cameras
-        still have value alongside newer technology. They give people
-        ways to own music, practice creative skills, and connect with
-        others. Keeping these options available also means making it
-        easier for people to borrow equipment and learn how to use it.
+        My paper argues that records, CDs, and older cameras still
+        have value alongside newer technology. They offer ways to
+        own music, practice creative skills, and connect with other
+        people. Making them accessible also means helping people
+        borrow equipment and learn how to use it.
       </p>
 
-      <p>Two sources helped shape this argument:</p>
+      <p>Two sources that helped me develop this argument:</p>
 
       <ul>
         <li>
           <a href="https://meiea.org/Journal/Vol20/Rashidi">
-            Waleed Rashidi, “Young Adults’ Compact Disc Usage Experiences
-            in 2020”
+            Waleed Rashidi, “Young Adults’ Compact Disc Usage
+            Experiences in 2020”
           </a>
-          examines why 52 young adults used CDs, including collecting
+          explores why 52 young adults used CDs, including collecting
           and supporting artists alongside digital listening.
         </li>
         <li>
           <a href="https://academic.oup.com/jcr/article/51/4/719/7582292">
-            Beverland, Fernandez, and Eckhardt, “Consumer Work and Agency
-            in the Analog Revival” (2024)
+            Beverland, Fernandez, and Eckhardt, “Consumer Work and
+            Agency in the Analog Revival” (2024)
           </a>
-          explores how using vinyl, film photography, and analog
+          examines how using vinyl, film photography, and analog
           synthesizers can create a sense of involvement and control.
         </li>
       </ul>
-
-      <p class="note">
-        These studies help explain why people value physical media.
-        They do not mean older technology is always better or cheaper.
-      </p>
     </section>
   </main>
 
   <footer>
     <p>
-      Tyler Williams · ENGL 101 public remediation project<br>
-      Independent student project, not an official UMD website.
+      Made by Tyler Williams
+      This is my student project not an official UMD page.
     </p>
-
-    <details>
-      <summary>Photo credits</summary>
-      <p>
-        Stock photographs originally published on Unsplash:
-        <a href="https://commons.wikimedia.org/wiki/File:Top_view_of_a_turntable_(Unsplash).jpg">
-          record photo by Mink Mingle</a>
-        and
-        <a href="https://commons.wikimedia.org/wiki/File:Canon_AE-1_Program_(Unsplash).jpg">
-          camera photo by Mark Solarski</a>.
-        Available through Wikimedia Commons under
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.
-        These photos do not show the listed shops or available loan equipment.
-      </p>
-    </details>
+    <p>
+      Last Checked December 6, 2026.
+    </p>
+    <p>
+      Photos:
+      <a href="https://commons.wikimedia.org/wiki/File:Top_view_of_a_turntable_(Unsplash).jpg">
+        records by Mink Mingle</a>
+      and
+      <a href="https://commons.wikimedia.org/wiki/File:Canon_AE-1_Program_(Unsplash).jpg">
+        camera by Mark Solarski</a>
+    </p>
   </footer>
 </body>
 </html>
